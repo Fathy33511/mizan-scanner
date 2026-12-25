@@ -31,7 +31,7 @@ async function get(path){
  }
  const err=Error("تعذّر الوصول إلى أي مصدر بيانات");err.sources=sourceSummary();throw err;
 }
-function renderFailure(e){const rows=(e&&e.sources&&e.sources.length)?e.sources:["تعذّر الوصول إلى أي مصدر بيانات."];const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));$("opportunities").innerHTML='<tr><td colspan="9" class="empty">تعذّر الوصول إلى أي مصدر بيانات. تفاصيل كل مصدر:<div class="failrow">'+rows.map(r=>esc(r)).join("</div><div class=\"failrow\">")+'</div></td></tr>';$("signals").textContent="0"}
+function renderFailure(e){const rows=(e&&e.sources&&e.sources.length)?e.sources:["تعذّر الوصول إلى أي مصدر بيانات."];const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));$("opportunities").innerHTML='<tr><td colspan="9" class="empty failcell">تعذّر الوصول إلى أي مصدر بيانات. تفاصيل كل مصدر:<div class="failrow">'+rows.map(r=>esc(r)).join("</div><div class=\"failrow\">")+'</div></td></tr>';$("signals").textContent="0"}
 function ema(a,p){let k=2/(p+1),v=a[0];for(let x of a.slice(1))v=x*k+v*(1-k);return v}
 function rsi(a,p=14){let g=0,l=0;for(let i=a.length-p;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
 function macdHist(a){return ema(a.slice(-40),12)-ema(a.slice(-40),26)-ema(a.slice(-40),9)}
